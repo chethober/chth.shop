@@ -110,7 +110,7 @@ export const Notch = ({
   closeOnSelect = true,
   showSelectedValue = true,
   showDividers = true,
-  accentColor = '#EFBD48',
+  accentColor = 'var(--chth-accent)',
   offset = 16,
   reveal = true,
   className,
@@ -218,7 +218,7 @@ export const Notch = ({
               variants={OPTION_VARIANTS}
               onClick={() => handleSelect(openItem, option)}
               className={cn(
-                'group flex w-full items-center justify-between gap-4 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
+                'group flex w-full items-center justify-between gap-4 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
                 active
                   ? 'text-white font-semibold'
                   : 'text-neutral-300 hover:bg-white/8 hover:text-white'
@@ -290,7 +290,7 @@ export const Notch = ({
               ) : null}
               <span className="text-neutral-200 font-medium">{item.label}</span>
               {(item.showValue ?? showSelectedValue) && selected ? (
-                <span className="flex items-center gap-1.5 pl-1 text-neutral-400 text-[11px] font-mono">
+                <span className="flex items-center gap-1.5 ps-1 text-neutral-400 text-[11px] font-mono">
                   {selected.icon ? (
                     <span className="inline-flex shrink-0 items-center justify-center">
                       {selected.icon}

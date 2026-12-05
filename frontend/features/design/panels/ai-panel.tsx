@@ -79,7 +79,7 @@ export function AiPanel() {
               key={preset}
               type="button"
               onClick={() => setPrompt(preset)}
-              className="cursor-pointer rounded-lg border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+              className="cursor-pointer rounded-lg border border-border px-3 py-2 text-start text-xs text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
             >
               {preset}
             </button>

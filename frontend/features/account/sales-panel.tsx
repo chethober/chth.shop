@@ -82,7 +82,7 @@ export function SalesPanel({ onEditPayoutSettings }: { onEditPayoutSettings?: ()
                     </p>
                   </div>
                   <OrderStatusBadge status={sale.orderStatus} />
-                  <span className="w-20 text-right text-sm font-semibold tabular-nums text-success">+{formatPrice(sale.earning)}</span>
+                  <span className="w-20 text-end text-sm font-semibold tabular-nums text-success">+{formatPrice(sale.earning)}</span>
                 </li>
               ))}
             </ul>

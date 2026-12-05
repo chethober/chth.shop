@@ -128,7 +128,7 @@ function ProductEditForm({ product, saving, onClose, onSave }: ProductEditDialog
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             aria-invalid={Boolean(priceError)}
-            className="pl-7 tabular-nums"
+            className="ps-7 tabular-nums"
           />
         </div>
         {priceError ? (

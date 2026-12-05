@@ -11,7 +11,7 @@ cart and orders, OAuth sign-in, and a Telegram bot for managing stock and sales.
 
 [![CI](https://github.com/chethober/chth.shop/actions/workflows/ci.yml/badge.svg)](https://github.com/chethober/chth.shop/actions/workflows/ci.yml)
 [![Release](https://github.com/chethober/chth.shop/actions/workflows/release.yml/badge.svg)](https://github.com/chethober/chth.shop/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f5b83d)](LICENSE)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![Node 22](https://img.shields.io/badge/Node-22-339933?logo=nodedotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
@@ -176,9 +176,12 @@ English for now.
 
 ## CHTH kit and hub
 
-`frontend/chth-kit/` and `backend/src/chth-kit/` are generated from the shared CHTH kit (brand
-tokens, logo, languages, product links, the "Part of CHTH" footer, signed hub client, and the CHTH
-shell): don't edit them here. The shell gives the shop the same navbar (`SiteHeader`, the kit's
+`frontend/chth-kit/` and `backend/src/chth-kit/` are generated from the shared CHTH kit v2 (brand
+tokens, logo, languages, product links, the "Part of CHTH" footer, signed hub client, React
+wrappers, and the CHTH shell): don't edit them here. `npm run sync` in chth.hub copies them in.
+The CHTH brand accent is amber. The shop keeps its own product accent from the kit
+(`data-chth-product="shop"`, neutral `#d4d4d4` on dark pages and `#262626` on light ones). Amber
+is the focus ring and the brand colour (`--chth-accent-text`). The shell gives the shop the same navbar (`SiteHeader`, the kit's
 markup with the shop and cart icons added), footer, theme toggle and language menu as every CHTH
 site, its toasts (`import { toast } from '@/lib/toast'`, with
 `toast.success / danger / warning / info`), the banner and the essential-cookies notice. With `HUB_URL` and `HUB_SECRET` set, the backend reports new orders, sign-ups and

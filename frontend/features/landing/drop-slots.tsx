@@ -15,7 +15,7 @@ export function DropSlots() {
     <Link
       key={colorway.name}
       href="/collab"
-      className="group flex shrink-0 items-center gap-3 rounded-lg border border-border/60 bg-background/70 p-1.5 pr-4 backdrop-blur-md transition-colors duration-200 hover:border-foreground/40"
+      className="group flex shrink-0 items-center gap-3 rounded-lg border border-border/60 bg-background/70 p-1.5 pe-4 backdrop-blur-md transition-colors duration-200 hover:border-foreground/40"
     >
       <span className="relative flex size-11 items-center justify-center rounded-md" style={{ backgroundColor: colorway.hex }}>
         <Image src={colorway.decal} alt="" width={22} height={22} className="opacity-90" />

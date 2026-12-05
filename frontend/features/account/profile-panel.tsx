@@ -142,7 +142,7 @@ export function ProfilePanel({ onDeleteAccount }: { onDeleteAccount: () => Promi
                   }}
                   aria-invalid={invalid}
                   aria-describedby="username-help"
-                  className={cn('pl-9 pr-10 font-medium', availability === 'available' && 'border-success/60')}
+                  className={cn('ps-9 pe-10 font-medium', availability === 'available' && 'border-success/60')}
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2">
                   {availability === 'checking' && <Spinner className="text-muted-foreground" />}
@@ -159,7 +159,7 @@ export function ProfilePanel({ onDeleteAccount }: { onDeleteAccount: () => Promi
                     exit={{ opacity: 0, x: -6 }}
                     className="flex gap-2"
                   >
-                    <Button variant="outline" size="icon" onClick={reset} title="Revert (Esc)" aria-label="Revert">
+                    <Button variant="outline" size="md" iconOnly onClick={reset} title="Revert (Esc)" aria-label="Revert">
                       <RotateCcw />
                     </Button>
                     <Button onClick={save} disabled={!canSave} className="flex-1 sm:flex-none">

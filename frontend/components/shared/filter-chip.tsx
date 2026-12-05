@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** Pill toggle with a count, used for list filters. */
+/** Kit chip used as a filter. Selected state is aria-pressed, which the kit styles. */
 export function FilterChip({
   active,
   count,
@@ -19,15 +19,11 @@ export function FilterChip({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={cn(
-        'cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40',
-        active
-          ? 'border-primary bg-primary text-primary-foreground'
-          : 'border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground'
-      )}
+      aria-pressed={active}
+      className={cn('chth-chip', disabled && 'opacity-40')}
     >
-      {children}
-      {count !== undefined && <span className="ml-1.5 tabular-nums opacity-70">{count}</span>}
+      <span className="chth-chip__label">{children}</span>
+      {count !== undefined && <span className="chth-chip__count">{count}</span>}
     </button>
   )
 }

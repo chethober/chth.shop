@@ -3,16 +3,16 @@
 import Link from 'next/link'
 import { ExternalLink, Gem } from 'lucide-react'
 import { ProductImage } from '@/components/shared/product-image'
-import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { Badge, type BadgeTone } from '@/components/ui/badge'
 import { usePaymentMethods } from '@/features/checkout/use-crypto-payment'
 import { cn } from '@/lib/utils'
 import type { Collectible, CollectibleStatus } from '@/types'
 
-export const COLLECTIBLE_STATUS: Record<CollectibleStatus, { label: string; variant: BadgeProps['variant'] }> = {
-  UNCLAIMED: { label: 'Ready to claim', variant: 'warning' },
-  MINTING: { label: 'Minting…', variant: 'info' },
-  MINTED: { label: 'On-chain', variant: 'success' },
-  FAILED: { label: 'Mint failed', variant: 'destructive' },
+export const COLLECTIBLE_STATUS: Record<CollectibleStatus, { label: string; tone: BadgeTone }> = {
+  UNCLAIMED: { label: 'Ready to claim', tone: 'warning' },
+  MINTING: { label: 'Minting…', tone: 'info' },
+  MINTED: { label: 'On-chain', tone: 'success' },
+  FAILED: { label: 'Mint failed', tone: 'danger' },
 }
 
 /** Explorer link for a minted item; the dev mock has no real address. */
@@ -35,7 +35,7 @@ export function CollectibleCard({
   className?: string
 }) {
   const isMockMint = collectible.nftAddress?.startsWith('mock:')
-  const status = isMockMint ? { label: 'Test mint (not on-chain)', variant: 'secondary' as const } : COLLECTIBLE_STATUS[collectible.status]
+  const status = isMockMint ? { label: 'Test mint (not on-chain)', tone: 'neutral' as const } : COLLECTIBLE_STATUS[collectible.status]
   const network = usePaymentMethods()?.tonNetwork ?? 'mainnet'
   const link = explorerUrl(collectible.nftAddress, network)
 
@@ -53,7 +53,7 @@ export function CollectibleCard({
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate text-sm font-semibold text-foreground">{collectible.name}</p>
-          <Badge variant={status.variant}>{status.label}</Badge>
+          <Badge tone={status.tone}>{status.label}</Badge>
         </div>
         <p className="text-xs text-muted-foreground">
           {collectible.edition ? `Edition #${collectible.edition} of ${collectible.editionSize} · ` : ''}
@@ -74,7 +74,7 @@ export function CollectibleCard({
           <p className="text-[11px] text-muted-foreground">
             Owner wallet <span className="font-mono">{shortAddress(collectible.ownerAddress)}</span>
             {link && (
-              <a href={link} target="_blank" rel="noreferrer" className="ml-2 inline-flex items-center gap-0.5 text-[#0098EA] hover:underline">
+              <a href={link} target="_blank" rel="noreferrer" className="ms-2 inline-flex items-center gap-0.5 text-[#0098EA] hover:underline">
                 View NFT <ExternalLink className="size-3" />
               </a>
             )}

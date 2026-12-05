@@ -15,6 +15,7 @@ import { PurchaseOptions } from '@/features/storefront/add-to-cart-dialog'
 import { useCatalog } from '@/hooks/use-catalog'
 import api from '@/lib/api'
 import { formatDateTime, formatPrice } from '@/lib/format'
+import { useLocale } from '@/lib/i18n'
 import { getProductTypeLabel, STORE_KIND_LABELS } from '@/lib/products'
 import useAuthStore from '@/store/auth-store'
 import type { Product } from '@/types'
@@ -33,6 +34,7 @@ function telegramShareUrl(product: Product) {
 type LoadState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; product: Product }
 
 export function ProductView({ id }: { id: string }) {
+  const { locale } = useLocale()
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   const { get: getCatalogItem } = useCatalog()
   const [state, setState] = useState<LoadState>({ status: 'loading' })
@@ -87,12 +89,12 @@ export function ProductView({ id }: { id: string }) {
                   <Link href={`/${product.store.username}`} className="font-semibold text-foreground hover:underline">
                     {product.store.storeName || `@${product.store.username}`}
                   </Link>{' '}
-                  <Badge variant="secondary">{STORE_KIND_LABELS[product.store.kind]}</Badge>
+                  <Badge tone="neutral">{STORE_KIND_LABELS[product.store.kind]}</Badge>
                 </>
               )}
             </p>
             {product.ratingCount > 0 && <Stars value={product.ratingAvg} count={product.ratingCount} />}
-            <p className="text-2xl font-bold tabular-nums text-foreground">{formatPrice(product.price)}</p>
+            <p className="text-2xl font-bold tabular-nums text-foreground">{formatPrice(product.price, locale)}</p>
           </div>
 
           {(product.description || catalogItem?.description) && (
@@ -103,8 +105,8 @@ export function ProductView({ id }: { id: string }) {
 
           {product.dropStatus && product.dropStartsAt && (
             <p className="text-xs text-muted-foreground">
-              Drop window: {formatDateTime(product.dropStartsAt)}
-              {product.dropEndsAt && ` – ${formatDateTime(product.dropEndsAt)}`}
+              Drop window: {formatDateTime(product.dropStartsAt, locale)}
+              {product.dropEndsAt && ` – ${formatDateTime(product.dropEndsAt, locale)}`}
             </p>
           )}
 

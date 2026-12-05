@@ -50,7 +50,7 @@ export function LayersPanel() {
               <li
                 key={layer.id}
                 className={cn(
-                  'group flex items-center gap-2.5 rounded-lg border p-1.5 pr-1 transition-[border-color,background-color] duration-150',
+                  'group flex items-center gap-2.5 rounded-lg border p-1.5 pe-1 transition-[border-color,background-color] duration-150',
                   selected ? 'border-foreground/60 bg-muted' : 'border-transparent hover:bg-muted/60'
                 )}
               >
@@ -58,7 +58,7 @@ export function LayersPanel() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => select(selected ? null : layer.id)}
-                  className={cn('flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left', !layer.visible && 'opacity-50')}
+                  className={cn('flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-start', !layer.visible && 'opacity-50')}
                 >
                   <LayerThumb layer={layer} />
                   <span className="min-w-0">

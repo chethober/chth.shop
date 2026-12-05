@@ -89,7 +89,7 @@ export const TermsScroller = ({
           {terms.map((term, index) => {
             const isActive = activeTerm === index;
             return (
-              <li key={term.id} className="relative cursor-pointer pl-4">
+              <li key={term.id} className="relative cursor-pointer ps-4">
                 {/* Active Indicator Bar */}
                 {isActive && (
                   <motion.span

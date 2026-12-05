@@ -7,6 +7,7 @@ import { ProductBadges, Stars, WishlistButton } from '@/components/shared/produc
 import { ProductImage } from '@/components/shared/product-image'
 import { Button } from '@/components/ui/button'
 import { formatPrice } from '@/lib/format'
+import { useLocale } from '@/lib/i18n'
 import { getProductTypeLabel, STORE_KIND_LABELS } from '@/lib/products'
 import type { Product } from '@/types'
 
@@ -19,6 +20,7 @@ interface StorefrontProductCardProps {
 }
 
 export function StorefrontProductCard({ product, index, showStore = false, onSelect }: StorefrontProductCardProps) {
+  const { locale } = useLocale()
   return (
     <motion.li
       initial={{ opacity: 0, y: 15 }}
@@ -53,7 +55,7 @@ export function StorefrontProductCard({ product, index, showStore = false, onSel
             </>
           )}
         </p>
-        <p className="mt-auto pt-2 text-base font-bold tabular-nums text-foreground">{formatPrice(product.price)}</p>
+        <p className="mt-auto pt-2 text-base font-bold tabular-nums text-foreground">{formatPrice(product.price, locale)}</p>
         <Button
           size="sm"
           className="mt-2 w-full"

@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card'
 import { useRequireAuth } from '@/hooks/use-require-auth'
 import api from '@/lib/api'
 import { formatPrice } from '@/lib/format'
+import { useLocale } from '@/lib/i18n'
 import type { Order } from '@/types'
 import { PayButton } from './pay-button'
 
@@ -20,6 +21,7 @@ const SETTLING = ['WAITING', 'CONFIRMING']
 
 /** Where the crypto checkout sends buyers back to. Polls until the payment settles. */
 export function PaymentStatusView() {
+  const { locale } = useLocale()
   const orderId = useSearchParams().get('order') ?? ''
   const isSignedIn = useRequireAuth(`/checkout/complete?order=${orderId}`)
   const [order, setOrder] = useState<Order | null>(null)
@@ -89,7 +91,7 @@ export function PaymentStatusView() {
       <div className="flex items-center justify-between rounded-xl border border-border p-3 text-sm">
         <span className="font-mono text-xs text-muted-foreground">#{order.id.slice(0, 8).toUpperCase()}</span>
         <PaymentStatusBadge status={order.paymentStatus} />
-        <span className="font-semibold tabular-nums">{formatPrice(order.total)}</span>
+        <span className="font-semibold tabular-nums">{formatPrice(order.total, locale)}</span>
       </div>
 
       <div className="flex flex-col justify-center gap-2 sm:flex-row">

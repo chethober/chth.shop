@@ -47,7 +47,7 @@ export function ProductPanel() {
                 aria-checked={fabric === id}
                 onClick={() => setFabric(id)}
                 className={cn(
-                  'flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-[border-color,background-color] duration-150 ease-out',
+                  'flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-start transition-[border-color,background-color] duration-150 ease-out',
                   fabric === id ? 'border-foreground bg-muted' : 'border-border hover:border-foreground/30'
                 )}
               >

@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Spinner } from '@/components/ui/spinner'
 import { useCatalog } from '@/hooks/use-catalog'
 import { formatPrice } from '@/lib/format'
+import { useLocale } from '@/lib/i18n'
 import { colorName, getProductTypeLabel } from '@/lib/products'
 import { cn } from '@/lib/utils'
 import useCartStore from '@/store/cart-store'
@@ -49,6 +50,7 @@ function OptionButton({ selected, onClick, children, className }: { selected: bo
 }
 
 function AddToCartForm({ product, onClose }: { product: Product; onClose: () => void }) {
+  const { locale } = useLocale()
   const { get: getCatalogItem } = useCatalog()
   const catalogItem = getCatalogItem(product.type)
 
@@ -65,7 +67,7 @@ function AddToCartForm({ product, onClose }: { product: Product; onClose: () => 
       <div className="flex gap-4">
         <ProductImage product={product} className="size-24 shrink-0 rounded-xl border border-border" />
         <div className="min-w-0 space-y-1">
-          <p className="text-lg font-bold tabular-nums text-foreground">{formatPrice(product.price)}</p>
+          <p className="text-lg font-bold tabular-nums text-foreground">{formatPrice(product.price, locale)}</p>
           {(product.description || catalogItem?.description) && (
             <p className="line-clamp-4 text-xs leading-relaxed text-muted-foreground">{product.description || catalogItem?.description}</p>
           )}
@@ -79,6 +81,7 @@ function AddToCartForm({ product, onClose }: { product: Product; onClose: () => 
 
 /** Size, color and quantity pickers with Add to cart / Personalize; used in the dialog and on product pages. */
 export function PurchaseOptions({ product, onAdded }: { product: Product; onAdded?: () => void }) {
+  const { locale } = useLocale()
   const addItem = useCartStore((state) => state.addItem)
   const { get: getCatalogItem } = useCatalog()
   const catalogItem = getCatalogItem(product.type)
@@ -164,13 +167,13 @@ export function PurchaseOptions({ product, onAdded }: { product: Product; onAdde
       <div className="flex items-center justify-between">
         <Label>Quantity</Label>
         <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-0.5">
-          <Button variant="ghost" size="icon-sm" className="size-7" onClick={() => setQuantity((q) => q - 1)} disabled={quantity <= 1} aria-label="Decrease quantity">
+          <Button variant="ghost" size="sm" iconOnly className="size-7" onClick={() => setQuantity((q) => q - 1)} disabled={quantity <= 1} aria-label="Decrease quantity">
             <Minus />
           </Button>
           <span className="w-6 text-center text-xs font-bold tabular-nums">{quantity}</span>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="sm" iconOnly
             className="size-7"
             onClick={() => setQuantity((q) => q + 1)}
             disabled={quantity >= Math.min(99, remaining ?? 99)}
@@ -192,7 +195,7 @@ export function PurchaseOptions({ product, onAdded }: { product: Product; onAdde
         )}
         <Button onClick={add} disabled={isAdding || needsSize || Boolean(unavailable)}>
           {isAdding ? <Spinner /> : <ShoppingBag />}
-          {unavailable || (needsSize ? 'Choose a size' : `Add to cart · ${formatPrice(product.price * quantity)}`)}
+          {unavailable || (needsSize ? 'Choose a size' : `Add to cart · ${formatPrice(product.price * quantity, locale)}`)}
         </Button>
       </div>
     </div>

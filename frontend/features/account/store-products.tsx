@@ -83,12 +83,12 @@ function ProductTile({
       )}
 
       <div className="absolute right-2 top-2 flex gap-1 transition-opacity sm:opacity-0 sm:focus-within:opacity-100 sm:group-hover:opacity-100">
-        <Button variant="outline" size="icon-sm" onClick={onEdit} aria-label="Edit" className="bg-background/90 backdrop-blur-sm">
+        <Button variant="outline" size="sm" iconOnly onClick={onEdit} aria-label="Edit" className="bg-background/90 backdrop-blur-sm">
           <Edit3 />
         </Button>
         <Button
           variant="outline"
-          size="icon-sm"
+          size="sm" iconOnly
           onClick={() => setConfirming(true)}
           aria-label="Delete"
           className="bg-background/90 text-destructive backdrop-blur-sm hover:bg-destructive hover:text-destructive-foreground"
@@ -118,7 +118,7 @@ function ProductTile({
               <Button variant="outline" size="sm" onClick={() => setConfirming(false)} disabled={deleting}>
                 Keep
               </Button>
-              <Button variant="destructive" size="sm" onClick={confirmDelete} disabled={deleting}>
+              <Button variant="solid" tone="danger" size="sm" onClick={confirmDelete} disabled={deleting}>
                 {deleting && <Spinner />}
                 Delete
               </Button>
@@ -185,7 +185,7 @@ export function StoreProducts({ isStoreActive, products, onEdit, onDelete, onSet
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" className="pl-9" />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" className="ps-9" />
           </div>
           <div className="flex items-center gap-2">
             <Select aria-label="Sort products" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>

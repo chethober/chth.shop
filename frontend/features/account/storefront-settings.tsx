@@ -113,7 +113,7 @@ export function StorefrontSettings({
                   aria-checked={form.kind === option.id}
                   onClick={() => onFormChange({ kind: option.id })}
                   className={cn(
-                    'cursor-pointer rounded-xl border p-3 text-left transition-colors',
+                    'cursor-pointer rounded-xl border p-3 text-start transition-colors',
                     form.kind === option.id
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-background text-muted-foreground hover:text-foreground'
@@ -158,7 +158,7 @@ export function StorefrontSettings({
                   <button
                     type="button"
                     onClick={() => (walletAddress ? onFormChange({ payoutAddress: walletAddress }) : tonConnectUI.openModal())}
-                    className="ml-1 cursor-pointer font-semibold text-foreground underline underline-offset-2"
+                    className="ms-1 cursor-pointer font-semibold text-foreground underline underline-offset-2"
                   >
                     {walletAddress ? 'Use my connected wallet' : 'Connect a TON wallet'}
                   </button>
@@ -197,7 +197,7 @@ export function StorefrontSettings({
                     value={value}
                     onChange={(event) => onFormChange({ [platform.id]: event.target.value })}
                     placeholder={`${platform.label} · ${platform.placeholder}`}
-                    className="pl-10 pr-8 text-xs"
+                    className="ps-10 pe-8 text-xs"
                   />
                   {value && (
                     <button

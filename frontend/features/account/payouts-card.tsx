@@ -2,18 +2,18 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Wallet } from 'lucide-react'
-import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { Badge, type BadgeTone } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { shortAddress } from '@/features/collectibles/collectible-card'
 import api from '@/lib/api'
 import { formatDate, formatPrice } from '@/lib/format'
 import type { PayoutStatus, PayoutSummary } from '@/types'
 
-export const PAYOUT_STATUS: Record<PayoutStatus, { label: string; variant: BadgeProps['variant'] }> = {
-  PENDING: { label: 'Scheduled', variant: 'warning' },
-  SENDING: { label: 'Sending…', variant: 'info' },
-  SENT: { label: 'Sent', variant: 'success' },
-  FAILED: { label: 'Failed, retrying', variant: 'destructive' },
+export const PAYOUT_STATUS: Record<PayoutStatus, { label: string; tone: BadgeTone }> = {
+  PENDING: { label: 'Scheduled', tone: 'warning' },
+  SENDING: { label: 'Sending…', tone: 'info' },
+  SENT: { label: 'Sent', tone: 'success' },
+  FAILED: { label: 'Failed, retrying', tone: 'danger' },
 }
 
 /** Earnings balance, where it gets paid, and past payouts. */
@@ -83,7 +83,7 @@ export function PayoutsCard({ onEditSettings }: { onEditSettings?: () => void })
                     {payout.txHash && <> · <span className="font-mono">{payout.txHash.slice(0, 16)}</span></>}
                   </p>
                 </div>
-                <Badge variant={PAYOUT_STATUS[payout.status].variant}>{PAYOUT_STATUS[payout.status].label}</Badge>
+                <Badge tone={PAYOUT_STATUS[payout.status].tone}>{PAYOUT_STATUS[payout.status].label}</Badge>
               </li>
             ))}
           </ul>

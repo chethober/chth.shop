@@ -80,7 +80,7 @@ export function OrderRow({ order, open, onToggle, onCancel }: OrderRowProps) {
 
   return (
     <li className={cn('rounded-xl border transition-colors', open ? 'border-foreground/20 bg-muted/20' : 'border-border hover:border-foreground/15')}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full cursor-pointer items-center gap-3 p-3 text-left">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full cursor-pointer items-center gap-3 p-3 text-start">
         <div className="flex shrink-0 -space-x-3">
           {order.items.slice(0, 3).map((item, index) => (
             <ProductImage
@@ -109,7 +109,7 @@ export function OrderRow({ order, open, onToggle, onCancel }: OrderRowProps) {
           <PaymentStatusBadge status={order.paymentStatus} />
         </span>
         <OrderStatusBadge status={order.status} />
-        <span className="hidden w-20 text-right text-sm font-semibold tabular-nums text-foreground sm:block">
+        <span className="hidden w-20 text-end text-sm font-semibold tabular-nums text-foreground sm:block">
           {formatPrice(order.total)}
         </span>
         <ChevronDown className={cn('size-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
@@ -191,7 +191,7 @@ export function OrderRow({ order, open, onToggle, onCancel }: OrderRowProps) {
               {order.status === 'PENDING' && (
                 <div className="flex flex-wrap justify-end gap-2">
                   <ConfirmButton
-                    variant="destructive-outline"
+                    variant="soft" tone="danger"
                     question="Cancel this order?"
                     confirmLabel="Yes, cancel"
                     cancelLabel="Keep it"

@@ -77,22 +77,22 @@ export function AdminPayoutsView() {
           {overview.balances.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">Nobody is owed anything right now.</p>
           ) : (
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-start text-xs">
               <thead className="text-muted-foreground">
                 <tr>
                   <th className="py-2 font-semibold">User</th>
-                  <th className="py-2 text-right font-semibold">Payable</th>
-                  <th className="py-2 text-right font-semibold">On hold</th>
-                  <th className="py-2 pl-4 font-semibold">Destination</th>
+                  <th className="py-2 text-end font-semibold">Payable</th>
+                  <th className="py-2 text-end font-semibold">On hold</th>
+                  <th className="py-2 ps-4 font-semibold">Destination</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {overview.balances.map((balance) => (
                   <tr key={balance.userId}>
                     <td className="py-2 font-medium text-foreground">@{balance.username}</td>
-                    <td className="py-2 text-right tabular-nums text-foreground">{formatPrice(balance.available)}</td>
-                    <td className="py-2 text-right tabular-nums text-muted-foreground">{formatPrice(balance.onHold)}</td>
-                    <td className="py-2 pl-4 text-muted-foreground">
+                    <td className="py-2 text-end tabular-nums text-foreground">{formatPrice(balance.available)}</td>
+                    <td className="py-2 text-end tabular-nums text-muted-foreground">{formatPrice(balance.onHold)}</td>
+                    <td className="py-2 ps-4 text-muted-foreground">
                       {balance.destination ? (
                         <span className="font-mono">
                           {balance.destination.network} {shortAddress(balance.destination.address)}
@@ -136,7 +136,7 @@ export function AdminPayoutsView() {
                       {payout.error && <span className="text-destructive"> · {payout.error}</span>}
                     </p>
                   </div>
-                  <Badge variant={PAYOUT_STATUS[payout.status].variant}>{PAYOUT_STATUS[payout.status].label}</Badge>
+                  <Badge tone={PAYOUT_STATUS[payout.status].tone}>{PAYOUT_STATUS[payout.status].label}</Badge>
                   {(payout.status === 'PENDING' || payout.status === 'FAILED') && (
                     <div className="flex gap-1">
                       {payout.network === 'USDT-TON' && overview.automatic && (

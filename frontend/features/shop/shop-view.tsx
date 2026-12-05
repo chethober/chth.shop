@@ -181,7 +181,7 @@ export function ShopView() {
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
               placeholder="Search products and stores…"
-              className="pl-9"
+              className="ps-9"
             />
           </div>
           <div className="flex items-center gap-2">

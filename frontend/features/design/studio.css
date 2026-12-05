@@ -15,12 +15,12 @@
 .studio-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: var(--chth-radius-full);
-  background: linear-gradient(to right, hsl(var(--foreground)) var(--fill), hsl(var(--muted)) var(--fill));
+  background: linear-gradient(to inline-end, var(--chth-fg) var(--fill), var(--chth-muted) var(--fill));
 }
 .studio-range::-moz-range-track {
   height: 4px;
   border-radius: var(--chth-radius-full);
-  background: linear-gradient(to right, hsl(var(--foreground)) var(--fill), hsl(var(--muted)) var(--fill));
+  background: linear-gradient(to inline-end, var(--chth-fg) var(--fill), var(--chth-muted) var(--fill));
 }
 .studio-range::-webkit-slider-thumb {
   appearance: none;
@@ -28,8 +28,8 @@
   height: 14px;
   margin-top: calc(-1 * var(--chth-space-4));
   border-radius: var(--chth-radius-full);
-  background: hsl(var(--card));
-  border: 1.5px solid hsl(var(--foreground));
+  background: var(--chth-surface-raised);
+  border: 1.5px solid var(--chth-fg);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
   transition: transform var(--chth-dur-150) var(--chth-ease-out);
 }
@@ -37,8 +37,8 @@
   width: 14px;
   height: 14px;
   border-radius: var(--chth-radius-full);
-  background: hsl(var(--card));
-  border: 1.5px solid hsl(var(--foreground));
+  background: var(--chth-surface-raised);
+  border: 1.5px solid var(--chth-fg);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
   transition: transform var(--chth-dur-150) var(--chth-ease-out);
 }

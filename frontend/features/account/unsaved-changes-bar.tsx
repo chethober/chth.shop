@@ -27,7 +27,7 @@ export function UnsavedChangesBar({ visible, saving, canSave, onSave, onDiscard,
         >
           <div
             role="status"
-            className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl bg-foreground py-2 pl-4 pr-2 text-background shadow-2xl"
+            className="pointer-events-auto flex max-w-full items-center gap-3 rounded-2xl bg-foreground py-2 ps-4 pe-2 text-background shadow-2xl"
           >
             <span className="size-2 shrink-0 animate-pulse rounded-full bg-brand" />
             <span className="truncate text-xs font-semibold">Unsaved store changes</span>

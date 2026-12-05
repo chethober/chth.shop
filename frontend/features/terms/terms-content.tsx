@@ -35,7 +35,7 @@ export const TERMS: TermItem[] = [
           and tracking orders, you must authenticate through one of our supported third-party OAuth
           providers (Google, X / Twitter, or Telegram via CHTH Management Bot).
         </p>
-        <ul className="space-y-2 pl-4 list-disc marker:text-muted-foreground/60">
+        <ul className="space-y-2 ps-4 list-disc marker:text-muted-foreground/60">
           <li>
             <strong className="text-foreground">Eligibility:</strong> You must be at least 13 years of age (or the age of majority in your jurisdiction) to establish an account and enter transactions.
           </li>
@@ -78,7 +78,7 @@ export const TERMS: TermItem[] = [
         <p>
           CHTH is built to empower creators. We respect and champion artist rights:
         </p>
-        <ul className="space-y-2 pl-4 list-disc marker:text-muted-foreground/60">
+        <ul className="space-y-2 ps-4 list-disc marker:text-muted-foreground/60">
           <li>
             <strong className="text-foreground">Artist Retains 100% Ownership:</strong> By uploading your artwork or publishing a collection, you retain all copyrights, trademarks, and intellectual property rights in your original art.
           </li>
@@ -115,7 +115,7 @@ export const TERMS: TermItem[] = [
         <p>
           Because items are custom-printed and sewn to order, orders typically require an estimated 3 to 7 business days for manufacturing before shipment.
         </p>
-        <ul className="space-y-2 pl-4 list-disc marker:text-muted-foreground/60">
+        <ul className="space-y-2 ps-4 list-disc marker:text-muted-foreground/60">
           <li>
             <strong className="text-foreground">Fulfillment Timelines:</strong> Estimated shipping dates are provided as guidelines, not absolute guarantees. Unforeseen courier delays or weather disruptions may occasionally extend delivery times.
           </li>
@@ -167,7 +167,7 @@ export const TERMS: TermItem[] = [
     content: (
       <div className="space-y-3">
         <p>You agree not to use CHTH to create, upload, or transmit content that:</p>
-        <ul className="space-y-2 pl-4 list-disc marker:text-muted-foreground/60">
+        <ul className="space-y-2 ps-4 list-disc marker:text-muted-foreground/60">
           <li>Promotes hate speech, violent extremism, defamation, or discrimination against protected groups;</li>
           <li>Contains non-consensual imagery, sexually explicit material, or child exploitation;</li>
           <li>Attempts to probe, scan, or reverse-engineer our 3D rendering pipeline or backend API infrastructure;</li>

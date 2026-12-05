@@ -1,116 +1,59 @@
 @import "tailwindcss";
-/* The CHTH kit (navbar, footer, toasts and the components in components/ui) in Tailwind's
-   components layer, so a utility class on a component still wins, as it did before. */
+/* The CHTH kit (tokens, navbar, footer, toasts, controls). Colours come from tokens.json
+   via chth-kit/brand.css. data-chth-product="shop" selects the shop's own accent. */
 @import "../chth-kit/brand.css" layer(components);
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ==========================================================================
-   Theme tokens
-   Colours are HSL triplets so they can be used as `hsl(var(--token) / alpha)`.
-   ========================================================================== */
-
-:root {
-  --background: 0 0% 98%;
-  --foreground: 240 10% 5%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 5%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 5%;
-  --primary: 240 10% 5%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 240 5% 94%;
-  --secondary-foreground: 240 10% 5%;
-  --muted: 240 5% 92%;
-  --muted-foreground: 240 4% 36%;
-  --accent: 240 5% 90%;
-  --accent-foreground: 240 10% 5%;
-  --destructive: 0 84% 45%;
-  --destructive-foreground: 0 0% 100%;
-  --success: 152 69% 34%;
-  --warning: 32 95% 40%;
-  --info: 217 91% 50%;
-  --border: 240 6% 87%;
-  --input: 240 6% 87%;
-  --ring: 240 10% 5%;
-  --brand: 240 4% 30%; /* the CHTH grey (chth-kit tokens.json, shop) */
-  --radius: var(--chth-radius-sm);
-}
-
-.dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 8% 7.5%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 8% 7.5%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 10% 3.9%;
-  --secondary: 240 6% 14%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 6% 12%;
-  --muted-foreground: 240 5% 65%;
-  --accent: 240 6% 16%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 0 0% 98%;
-  --success: 152 60% 52%;
-  --warning: 38 92% 55%;
-  --info: 213 94% 68%;
-  --border: 240 6% 18%;
-  --input: 240 6% 18%;
-  --ring: 0 0% 98%;
-  --brand: 240 5% 72%;
-}
-
+/* Tailwind's colour names point at kit tokens, so bg-background and text-brand follow
+   data-theme. primary is the shop product accent. brand is the CHTH amber, as text. */
 @theme inline {
-  --font-sans: var(--font-geist), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-geist), var(--chth-font-sans);
+  --font-mono: var(--font-geist-mono), var(--chth-font-mono);
 
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-success: hsl(var(--success));
-  --color-warning: hsl(var(--warning));
-  --color-info: hsl(var(--info));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-brand: hsl(var(--brand));
+  --color-background: var(--chth-surface);
+  --color-foreground: var(--chth-fg);
+  --color-card: var(--chth-surface-raised);
+  --color-card-foreground: var(--chth-fg);
+  --color-popover: var(--chth-surface-raised);
+  --color-popover-foreground: var(--chth-fg);
+  --color-primary: var(--chth-product-accent);
+  --color-primary-foreground: var(--chth-product-on-accent);
+  --color-secondary: color-mix(in srgb, var(--chth-fg) 8%, var(--chth-surface));
+  --color-secondary-foreground: var(--chth-fg);
+  --color-muted: color-mix(in srgb, var(--chth-fg) 8%, var(--chth-surface));
+  --color-muted-foreground: var(--chth-muted);
+  --color-accent: color-mix(in srgb, var(--chth-fg) 10%, var(--chth-surface));
+  --color-accent-foreground: var(--chth-fg);
+  --color-destructive: var(--chth-danger-text);
+  --color-destructive-foreground: var(--chth-on-danger);
+  --color-success: var(--chth-success-text);
+  --color-warning: var(--chth-warning-text);
+  --color-info: var(--chth-info-text);
+  --color-border: var(--chth-line);
+  --color-input: var(--chth-field-line);
+  --color-ring: var(--chth-focus);
+  --color-brand: var(--chth-accent-text);
 
   --ease-out-strong: var(--chth-ease-out);
 
-  /* Tailwind's scales come from the CHTH kit's tokens (chth-kit/brand.css), so p-3, text-sm and
-     rounded-xl are the same sizes as on every CHTH site. Sizes Tailwind has and the kit doesn't
-     (text-3xl, rounded-4xl…) keep Tailwind's values. */
+  /* Sizes Tailwind has and the kit's 4px scale also has. Numbered steps stay as aliases. */
   --spacing: var(--chth-space-4);
-  --text-xs: var(--chth-text-12);
-  --text-sm: var(--chth-text-14);
-  --text-base: var(--chth-text-16);
-  --text-lg: var(--chth-text-18);
-  --text-xl: var(--chth-text-20);
-  --text-2xl: var(--chth-text-24);
+  --text-xs: var(--chth-type-xs);
+  --text-sm: var(--chth-type-sm);
+  --text-base: var(--chth-type-md);
+  --text-lg: var(--chth-type-lg);
+  --text-xl: var(--chth-type-xl);
+  --text-2xl: var(--chth-type-2xl);
+  --text-3xl: var(--chth-type-3xl);
   --text-4xl: var(--chth-text-36);
-  --radius-xs: var(--chth-radius-2);
-  --radius-sm: var(--chth-radius-4);
-  --radius-md: var(--chth-radius-6);
-  --radius-lg: var(--chth-radius-sm);
-  --radius-xl: var(--chth-radius-12);
-  --radius-2xl: var(--chth-radius-16);
+  --radius-xs: var(--chth-radius-sm);
+  --radius-sm: var(--chth-radius-sm);
+  --radius-md: var(--chth-radius-md);
+  --radius-lg: var(--chth-radius-md);
+  --radius-xl: var(--chth-radius-lg);
+  --radius-2xl: var(--chth-radius-xl);
   --radius-3xl: var(--chth-radius-24);
   --radius-4xl: var(--chth-radius-32);
   --default-transition-duration: var(--chth-dur-150);
@@ -124,15 +67,11 @@
   }
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
-
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    border-color: var(--chth-line);
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--muted)) transparent;
+    scrollbar-color: var(--chth-muted) transparent;
   }
 
   html {
@@ -160,8 +99,8 @@
 
   body {
     min-height: 100vh;
-    color: hsl(var(--foreground));
-    background: hsl(var(--background));
+    color: var(--chth-fg);
+    background: var(--chth-surface);
     font-family: var(--font-sans);
     line-height: 1.55;
     letter-spacing: -0.011em;
@@ -177,14 +116,14 @@
   }
 
   ::selection {
-    background-color: hsl(var(--foreground));
-    color: hsl(var(--background));
+    background-color: var(--chth-accent);
+    color: var(--chth-on-accent);
   }
 
-  /* Keyboard users get a visible ring; mouse clicks do not. */
+  /* Keyboard users get the kit focus ring; mouse clicks do not. */
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
+    outline: var(--chth-focus-width) solid var(--chth-focus);
+    outline-offset: var(--chth-focus-offset);
   }
 
   /* Three.js canvases handle their own touch gestures. */
@@ -193,9 +132,8 @@
   }
 }
 
-/* Persian and Arabic: the CHTH RTL font. */
+/* Persian and Arabic: Vazirmatn is self-hosted by the kit (chth-kit/fonts). */
 html[dir='rtl'] body { font-family: var(--chth-font-rtl); }
-.chth-footer { --chth-line: hsl(var(--border)); }
 /* The landing keeps text beside the 3D tee: sections stay where they are, text reads right to left. */
 html[dir='rtl'] .landing-grid { direction: ltr; }
 html[dir='rtl'] .landing-grid > * { direction: rtl; }
@@ -208,55 +146,3 @@ html[data-telegram='mini-app'] footer {
 
 /* The CHTH banner stays fixed above the floating CHTH navbar (which moves down by --chth-banner-h). */
 .shop-banner .chth-banner { inset-inline: 0; position: fixed; top: 0; }
-
-
-/* ==========================================================================
-   The CHTH kit's components in the shop's palette and sizes
-   components/ui renders the kit's buttons, badges, fields and dialog; these hooks give them the
-   shop's colours (the shadcn tokens above), its compact heights and its 8px corners.
-   ========================================================================== */
-:root {
-  --chth-product-accent: hsl(var(--primary));
-  --chth-product-accent-hover: hsl(var(--primary) / 0.9);
-  --chth-product-on-accent: hsl(var(--primary-foreground));
-  --chth-success: hsl(var(--success));
-  --chth-warning: hsl(var(--warning));
-  --chth-danger: hsl(var(--destructive));
-  --chth-telegram: hsl(var(--info));
-  --chth-field-line: hsl(var(--input));
-  --chth-field-bg: hsl(var(--background));
-  --chth-field-focus: hsl(var(--ring));
-  --chth-field-radius: var(--radius);
-  --chth-field-font: var(--chth-text-14);
-  --chth-field-h: var(--chth-space-36);
-  --chth-btn-radius: var(--radius);
-  --chth-dialog-radius: var(--chth-radius-16);
-}
-@media (pointer: coarse) { :root { --chth-field-font: var(--chth-text-16); } }
-@layer components {
-  .chth-btn { font-weight: 600; gap: var(--chth-space-6); }
-  .chth-btn--md { --chth-btn-h: var(--chth-space-36); }
-  .chth-btn--lg { --chth-btn-h: var(--chth-space-44); font-size: var(--chth-text-14); }
-  .chth-btn--sm { font-size: var(--chth-text-12); }
-  .chth-btn--primary { box-shadow: var(--chth-shadow-sm); }
-  .chth-btn--secondary { background: hsl(var(--secondary)); border-color: transparent; color: hsl(var(--secondary-foreground)); }
-  .chth-btn--outline { background: hsl(var(--background)); border-color: hsl(var(--border)); color: hsl(var(--foreground)); }
-  .chth-btn--ghost { color: hsl(var(--muted-foreground)); }
-  .chth-btn--danger { color: hsl(var(--destructive-foreground)); }
-  /* The shop's own variants on the kit's button */
-  .chth-btn--danger-outline { background: hsl(var(--destructive) / 0.05); border-color: hsl(var(--destructive) / 0.3); color: hsl(var(--destructive)); }
-  .chth-btn--link { background: none; color: hsl(var(--foreground)); height: auto; padding: 0; text-underline-offset: 4px; }
-  @media (hover: hover) and (pointer: fine) {
-    .chth-btn--secondary:hover:not(:disabled) { background: hsl(var(--secondary) / 0.8); }
-    .chth-btn--outline:hover:not(:disabled), .chth-btn--ghost:hover:not(:disabled) { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
-    .chth-btn--danger-outline:hover:not(:disabled) { background: hsl(var(--destructive) / 0.1); }
-    .chth-btn--link:hover:not(:disabled) { background: none; text-decoration: underline; }
-  }
-  .chth-badge { font-size: var(--chth-text-11); }
-  .chth-badge--outline { background: transparent; box-shadow: inset 0 0 0 1px hsl(var(--border)); color: hsl(var(--foreground)); }
-  .chth-badge--neutral { color: hsl(var(--muted-foreground)); }
-  .chth-input, .chth-select, .chth-textarea { box-shadow: var(--chth-shadow-sm); color: hsl(var(--foreground)); padding-block: 0; }
-  .chth-textarea { padding-block: var(--chth-space-8); }
-  .chth-select { font-size: var(--chth-text-12); font-weight: 500; }
-  .chth-input::placeholder, .chth-textarea::placeholder { color: hsl(var(--muted-foreground) / 0.7); opacity: 1; }
-}
