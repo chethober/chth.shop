@@ -9,20 +9,16 @@ interface EmptyStateProps {
   className?: string
 }
 
+/** The kit empty state. The action slot stays a React node so a page can pass its own buttons. */
 export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
-    <div
-      className={cn(
-        'rounded-2xl border border-dashed border-border bg-muted/20 px-6 py-12 text-center',
-        className
-      )}
-    >
-      <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-muted">
-        <Icon className="size-6 text-muted-foreground" />
+    <div className={cn('chth-empty', className)}>
+      <div className="chth-empty__icon" aria-hidden>
+        <Icon className="size-6" />
       </div>
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      {description && <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">{description}</p>}
-      {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
+      <p className="chth-empty__title">{title}</p>
+      {description ? <p className="chth-empty__text">{description}</p> : null}
+      {action ? <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div> : null}
     </div>
   )
 }

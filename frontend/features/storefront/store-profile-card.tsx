@@ -38,7 +38,7 @@ export function StoreProfileCard({ store, productCount }: { store: Store; produc
       <Card className="overflow-hidden">
         <div className="h-24 bg-gradient-to-br from-brand/30 via-brand/10 to-muted" />
         <div className="-mt-10 flex flex-col gap-6 px-6 pb-6 sm:px-8 sm:pb-8 lg:flex-row lg:items-start">
-          <div className="flex shrink-0 flex-col items-center gap-3 text-center sm:items-start sm:text-left lg:w-56">
+          <div className="flex shrink-0 flex-col items-center gap-3 text-center sm:items-start sm:text-start lg:w-56">
             <div className="flex size-20 items-center justify-center rounded-2xl border-4 border-card bg-muted text-2xl font-bold text-foreground shadow-sm">
               {initials}
             </div>
@@ -46,7 +46,7 @@ export function StoreProfileCard({ store, productCount }: { store: Store; produc
               <h1 className="text-2xl font-extrabold tracking-tight text-foreground">{displayName}</h1>
               <p className="flex items-center justify-center gap-2 text-xs font-medium text-brand sm:justify-start">
                 @{username}
-                <Badge variant="secondary">{STORE_KIND_LABELS[store.kind]}</Badge>
+                <Badge tone="neutral">{STORE_KIND_LABELS[store.kind]}</Badge>
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
@@ -122,7 +122,7 @@ function FollowButton({ username, initialFollowing, initialCount }: { username: 
   }
 
   return (
-    <Button size="sm" variant={following ? 'outline' : 'default'} onClick={toggle} disabled={busy}>
+    <Button size="sm" variant={following ? 'outline' : 'solid'} tone={following ? 'neutral' : 'accent'} onClick={toggle} disabled={busy}>
       {following ? <UserCheck /> : <UserPlus />}
       {following ? 'Following' : 'Follow'} · {count}
     </Button>

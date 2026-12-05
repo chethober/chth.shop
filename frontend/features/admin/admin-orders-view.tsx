@@ -134,7 +134,7 @@ export function AdminOrdersView() {
                 <span className="text-xs text-muted-foreground">
                   {formatDateTime(order.createdAt)} · @{order.customer?.username}
                 </span>
-                <span className="ml-auto flex items-center gap-2">
+                <span className="ms-auto flex items-center gap-2">
                   <PaymentStatusBadge status={order.paymentStatus} />
                   <OrderStatusBadge status={order.status} />
                   <span className="text-sm font-semibold tabular-nums">{formatPrice(order.total)}</span>

@@ -25,12 +25,15 @@ import {
 } from '../constants'
 import { surfacePoint } from '../scene-bridge'
 import { useSelectedLayer, useStudio } from '../store'
-import { ColorField, FieldLabel, IconButton, Section, Segmented, Slider, useModKey } from './controls'
+import { Segmented } from '@/chth-kit/react.js'
+import { useLocale } from '@/lib/i18n'
+import { ColorField, FieldLabel, IconButton, Section, Slider, useModKey } from './controls'
 import { FontPicker } from './text-panel'
 
 const degrees = (radians: number) => `${Math.round((radians * 180) / Math.PI)}°`
 
 function LayerInspector({ layer }: { layer: DesignLayer }) {
+  const { locale } = useLocale()
   const garmentId = useStudio((state) => state.doc.garmentId)
   const layerCount = useStudio((state) => state.doc.layers.length)
   const index = useStudio((state) => state.doc.layers.findIndex((l) => l.id === layer.id))
@@ -105,12 +108,14 @@ function LayerInspector({ layer }: { layer: DesignLayer }) {
 
       <Section title="Placement">
         <Segmented
+          locale={locale}
+          name={`print-side-${layer.id}`}
           label="Print side"
           value={layer.side}
-          onChange={setSide}
+          onChange={(value: string) => setSide(value as PrintSide)}
           options={[
-            { id: 'front', label: 'Front' },
-            { id: 'back', label: 'Back' },
+            { value: 'front', label: 'Front' },
+            { value: 'back', label: 'Back' },
           ]}
         />
         <div className="flex flex-wrap gap-1.5">
@@ -193,7 +198,7 @@ function LayerInspector({ layer }: { layer: DesignLayer }) {
           <IconButton icon={layer.locked ? Lock : LockOpen} label={layer.locked ? 'Unlock' : 'Lock position'} active={layer.locked} onClick={() => update({ locked: !layer.locked })} />
           <IconButton icon={layer.visible ? Eye : EyeOff} label={layer.visible ? 'Hide' : 'Show'} active={!layer.visible} onClick={() => update({ visible: !layer.visible })} />
           <IconButton icon={Copy} label="Duplicate" onClick={() => duplicateLayer(layer.id)} />
-          <IconButton icon={Trash2} label="Delete layer" onClick={() => removeLayer(layer.id)} className="ml-auto hover:bg-destructive/10 hover:text-destructive" />
+          <IconButton icon={Trash2} label="Delete layer" onClick={() => removeLayer(layer.id)} className="ms-auto hover:bg-destructive/10 hover:text-destructive" />
         </div>
       </Section>
     </div>

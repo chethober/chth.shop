@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PageContainer } from '@/components/layout/page-container'
-import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { Badge, type BadgeTone } from '@/components/ui/badge'
 import {
   API_BASE_PATH,
   AUTH_ERRORS,
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   description: 'Endpoints, authentication and response format of the CHTH REST API.',
 }
 
-const METHOD_VARIANT: Record<HttpMethod, BadgeProps['variant']> = {
+const METHOD_TONE: Record<HttpMethod, BadgeTone> = {
   GET: 'info',
   POST: 'success',
   PUT: 'warning',
-  DELETE: 'destructive',
+  DELETE: 'danger',
 }
 
 const ENVELOPE = `// 2xx
@@ -39,12 +39,12 @@ function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
   return (
     <li className="space-y-2 py-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge variant={METHOD_VARIANT[endpoint.method]} className="w-16 justify-center font-mono">
+        <Badge tone={METHOD_TONE[endpoint.method]} className="w-16 justify-center font-mono">
           {endpoint.method}
         </Badge>
         <code className="break-all font-mono text-[13px] text-foreground">{endpoint.path}</code>
         {endpoint.auth !== 'none' && (
-          <Badge variant="secondary">{endpoint.auth === 'required' ? 'Auth' : 'Auth optional'}</Badge>
+          <Badge tone="neutral">{endpoint.auth === 'required' ? 'Auth' : 'Auth optional'}</Badge>
         )}
       </div>
       <p className="text-sm text-muted-foreground">{endpoint.summary}</p>

@@ -33,19 +33,20 @@ except for shared constants (e.g. `features/design/constants`).
 
 ## UI conventions
 
-- **Use the primitives.** Buttons are `<Button variant size>`, form fields are `Input` /
-  `Textarea` / `Select` / `Label`, containers are `Card` (+ `CardHeader`, `CardTitle`, …).
-  Don't hand-roll button or input classes.
-- **Theme tokens only.** Colours come from CSS variables in `app/globals.css`:
-  `background, foreground, card, muted, primary, secondary, accent, border, ring,
-  destructive, success, warning, info, brand`. Use them as Tailwind classes
-  (`bg-card`, `text-muted-foreground`, `text-success`, `bg-brand/10`). Avoid raw hex and
-  palette colours (`emerald-500`) in app code; they break light/dark consistency.
+- **Use the kit.** Buttons are `<Button variant tone size>` (`solid` / `soft` / `outline` /
+  `ghost`, tones `neutral` / `accent` / `danger` / `success` / `warning` / `info`, sizes
+  `sm` / `md` / `lg`). Badges take `tone`. Empty states and filter chips use the kit classes.
+  Form fields are `Input` / `Textarea` / `Select` / `Label`. An invalid control sets
+  `aria-invalid`. Don't hand-roll button or input classes.
+- **Theme tokens only.** Tailwind colours (`bg-background`, `text-muted-foreground`,
+  `text-success`, `text-brand`) point at the CHTH kit tokens. `primary` is the shop's product
+  accent. `brand` is the amber brand text colour (`--chth-accent-text`). Avoid raw hex and
+  physical `left` / `right` in app CSS.
 - **Shape scale:** controls `rounded-lg`, cards and panels `rounded-2xl`, pills `rounded-full`.
 - **Type scale:** page title `text-2xl sm:text-3xl font-extrabold`, card title
   `text-base sm:text-lg font-bold`, body `text-sm`, captions `text-xs text-muted-foreground`.
 - **Status colours** go through `Badge` variants (`success`, `warning`, `info`, `destructive`, `brand`).
-- **Feedback:** toasts via `toast` from `@heroui/react`; confirmations via `ConfirmButton`
+- **Feedback:** toasts via `toast` from `@/lib/toast` (the kit); confirmations via `ConfirmButton`
   (never `window.confirm`).
 - **Client-only state** (auth, cart) is persisted in localStorage; gate on `useHydrated` /
   `useRequireAuth` before rendering it.

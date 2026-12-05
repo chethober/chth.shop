@@ -104,12 +104,12 @@
 .say-face:focus-visible,
 .say-half:focus-visible,
 .say-undo:focus-visible {
-  outline: 2px solid #ef4444;
+  outline: var(--chth-focus-width) solid var(--chth-danger-text);
   outline-offset: -2px;
 }
 
 .say-half[data-danger="true"] {
-  color: #ef4444;
+  color: var(--chth-danger-text);
 }
 
 .say-half[data-danger="true"]:hover {
@@ -117,7 +117,7 @@
 }
 
 :is(.dark, [data-theme="dark"]) .say-half[data-danger="true"] {
-  color: #f87171;
+  color: var(--chth-danger-text);
 }
 
 :is(.dark, [data-theme="dark"]) .say-half[data-danger="true"]:hover {
@@ -136,7 +136,7 @@
 }
 
 .say-done {
-  color: #10b981;
+  color: var(--chth-success-text);
   white-space: nowrap;
   align-items: center;
   gap: var(--chth-space-6);
@@ -147,7 +147,7 @@
 }
 
 :is(.dark, [data-theme="dark"]) .say-done {
-  color: #34d399;
+  color: var(--chth-success-text);
 }
 
 .say-undo {
@@ -160,7 +160,7 @@
   border: 0;
   align-items: center;
   gap: var(--chth-space-6);
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0 var(--chth-space-14);
   font-size: var(--chth-text-12);
   font-weight: 500;
@@ -190,7 +190,7 @@
   animation: linear forwards say-burn;
   position: absolute;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 @keyframes say-burn {

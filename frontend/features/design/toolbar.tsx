@@ -23,7 +23,7 @@ export function Toolbar({ onSave, onClear, onExportView, onExportSheet }: Toolba
 
   return (
     <>
-      <span className="hidden items-center gap-2 pl-1.5 pr-1 sm:flex">
+      <span className="hidden items-center gap-2 ps-1.5 pe-1 sm:flex">
         <span className="size-1.5 rounded-full bg-brand" />
         <span className="text-xs font-semibold uppercase tracking-wider text-foreground">Studio</span>
       </span>
@@ -37,7 +37,7 @@ export function Toolbar({ onSave, onClear, onExportView, onExportSheet }: Toolba
         className="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 text-sm font-medium text-foreground outline-none hover:border-border focus-visible:border-input focus-visible:ring-2 focus-visible:ring-ring sm:max-w-72"
       />
 
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="ms-auto flex items-center gap-0.5">
         <IconButton icon={Undo2} label={`Undo (${mod}Z)`} disabled={!canUndo} onClick={undo} />
         <IconButton icon={Redo2} label={`Redo (${mod}⇧Z)`} disabled={!canRedo} onClick={redo} />
         <IconButton icon={Eraser} label="Clear design" disabled={!hasLayers} onClick={onClear} className="max-sm:hidden" />

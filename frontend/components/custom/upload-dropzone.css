@@ -71,7 +71,7 @@
 .upl-zone[role="button"] { cursor: pointer; }
 
 .upl-zone:focus-visible {
-  outline: 2px solid var(--signal, #2231dd);
+  outline: var(--chth-focus-width) solid var(--signal, var(--chth-focus));
   outline-offset: 3px;}
 
 /* the gulp: in a little as the file goes down, out past its size,
@@ -130,7 +130,7 @@
 }
 
 .upl-zone[data-refuse] .upl-say b,
-.upl-meta[data-refuse] { color: #e5484d; }
+.upl-meta[data-refuse] { color: var(--chth-danger-text); }
 
 /* the file, arrived in the box */
 .upl-now {
@@ -178,7 +178,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--signal, #2231dd);
+  background: var(--signal, var(--chth-accent));
   transform-origin: left center;}
 
 .upl-roll { display: inline-flex; line-height: 1em; height: 1em; overflow: hidden; }
@@ -206,8 +206,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--ok, #15803d);
-  color: #fff;
+  background: var(--ok, var(--chth-success-fill));
+  color: var(--chth-on-success);
   animation: upl-pop var(--chth-dur-400) cubic-bezier(0.3, 1.6, 0.4, 1) both;}
 
 .upl-page { overflow: visible; }

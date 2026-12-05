@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { formatPrice } from '@/lib/format'
 import { describeOptions, getProductTypeLabel } from '@/lib/products'
 import type { CartItem } from '@/types'
-import { useT } from '@/lib/i18n'
+import { useLocale, useT } from '@/lib/i18n'
 
 interface CartLineItemProps {
   item: CartItem
@@ -18,6 +18,7 @@ interface CartLineItemProps {
 
 export function CartLineItem({ item, index, onQuantityChange, onRemove }: CartLineItemProps) {
   const t = useT()
+  const { locale } = useLocale()
   const price = item.unitPrice
   const image = { imageUrl: item.options.previewUrl ?? item.product?.imageUrl, type: item.type, name: item.name }
 
@@ -41,13 +42,13 @@ export function CartLineItem({ item, index, onQuantityChange, onRemove }: CartLi
             .filter(Boolean)
             .join(' · ')}
         </p>
-        <p className="mt-1 text-sm font-semibold tabular-nums text-foreground">{formatPrice(price)}</p>
+        <p className="mt-1 text-sm font-semibold tabular-nums text-foreground">{formatPrice(price, locale)}</p>
       </div>
 
       <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-0.5">
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="sm" iconOnly
           className="size-7"
           onClick={() => onQuantityChange(item.quantity - 1)}
           disabled={item.quantity <= 1}
@@ -58,7 +59,7 @@ export function CartLineItem({ item, index, onQuantityChange, onRemove }: CartLi
         <span className="w-6 text-center text-xs font-bold tabular-nums">{item.quantity}</span>
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="sm" iconOnly
           className="size-7"
           onClick={() => onQuantityChange(item.quantity + 1)}
           disabled={item.quantity >= 99}
@@ -68,13 +69,13 @@ export function CartLineItem({ item, index, onQuantityChange, onRemove }: CartLi
         </Button>
       </div>
 
-      <p className="hidden w-20 text-right text-sm font-semibold tabular-nums text-foreground sm:block">
-        {formatPrice(price * item.quantity)}
+      <p className="hidden w-20 text-end text-sm font-semibold tabular-nums text-foreground sm:block">
+        {formatPrice(price * item.quantity, locale)}
       </p>
 
       <Button
         variant="ghost"
-        size="icon-sm"
+        size="sm" iconOnly
         onClick={onRemove}
         aria-label={t("Remove item")}
         className="hover:bg-destructive/10 hover:text-destructive"

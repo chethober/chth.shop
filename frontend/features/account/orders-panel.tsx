@@ -67,14 +67,14 @@ export function OrdersPanel({ orders, isLoading, onRefresh, onCancel }: OrdersPa
                 </FilterChip>
               ))}
             </div>
-            <div className="relative md:ml-auto md:w-60">
+            <div className="relative md:ms-auto md:w-60">
               <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Order # or product"
-                className="pl-9 text-xs"
+                className="ps-9 text-xs"
               />
             </div>
           </div>

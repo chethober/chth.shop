@@ -109,7 +109,7 @@ export function AccountNav({ activeTab, onChange, counts, onSignOut }: AccountNa
               onClick={() => onChange(tab.id)}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 active ? 'text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
               )}
             >

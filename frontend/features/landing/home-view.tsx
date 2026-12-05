@@ -18,7 +18,7 @@ import { HeroSection } from './sections/hero-section'
 const LandingScene = dynamic(() => import('./landing-scene'), {
   ssr: false,
   loading: () => (
-    <div className="flex size-full items-start justify-center pt-[18svh] lg:items-center lg:justify-end lg:pr-[22%] lg:pt-0">
+    <div className="flex size-full items-start justify-center pt-[18svh] lg:items-center lg:justify-end lg:pe-[22%] lg:pt-0">
       <TeeLoader progress={0} />
     </div>
   ),

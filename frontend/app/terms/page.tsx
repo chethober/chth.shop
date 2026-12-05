@@ -16,7 +16,7 @@ export default function TermsPage() {
   return (
     <PageContainer className="max-w-7xl">
       <div className="flex flex-wrap items-center gap-2 border-b border-border/40 pb-6">
-        <Badge variant="success">
+        <Badge tone="success">
           <span className="size-1.5 animate-pulse rounded-full bg-current" />
           Effective {TERMS_EFFECTIVE_DATE}
         </Badge>
@@ -26,7 +26,7 @@ export default function TermsPage() {
       <TermsScroller title="Terms of Service" terms={TERMS} className="px-0 py-4" />
 
       <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-        <p className="text-center text-xs text-muted-foreground sm:text-left">
+        <p className="text-center text-xs text-muted-foreground sm:text-start">
           Ready to continue designing custom merchandise?
         </p>
         <div className="flex w-full gap-2 sm:w-auto">

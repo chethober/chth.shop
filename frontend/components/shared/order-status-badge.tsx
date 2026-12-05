@@ -1,14 +1,14 @@
-import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { Badge, type BadgeTone } from '@/components/ui/badge'
 import type { Order, OrderStatus, PaymentStatus } from '@/types'
 
 export const ORDER_STEPS: OrderStatus[] = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED']
 
-export const ORDER_STATUS: Record<OrderStatus, { label: string; variant: BadgeProps['variant'] }> = {
-  PENDING: { label: 'Pending', variant: 'warning' },
-  CONFIRMED: { label: 'Confirmed', variant: 'info' },
-  SHIPPED: { label: 'Shipped', variant: 'brand' },
-  DELIVERED: { label: 'Delivered', variant: 'success' },
-  CANCELLED: { label: 'Cancelled', variant: 'destructive' },
+export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: BadgeTone }> = {
+  PENDING: { label: 'Pending', tone: 'warning' },
+  CONFIRMED: { label: 'Confirmed', tone: 'info' },
+  SHIPPED: { label: 'Shipped', tone: 'accent' },
+  DELIVERED: { label: 'Delivered', tone: 'success' },
+  CANCELLED: { label: 'Cancelled', tone: 'danger' },
 }
 
 export function isActiveOrder(status: OrderStatus) {
@@ -16,24 +16,24 @@ export function isActiveOrder(status: OrderStatus) {
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
-  const { label, variant } = ORDER_STATUS[status] ?? { label: status, variant: 'secondary' }
+  const { label, tone } = ORDER_STATUS[status] ?? { label: status, tone: 'neutral' as const }
   return (
-    <Badge variant={variant}>
+    <Badge tone={tone}>
       <span className="size-1.5 rounded-full bg-current" />
       {label}
     </Badge>
   )
 }
 
-export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; variant: BadgeProps['variant'] }> = {
-  UNPAID: { label: 'Unpaid', variant: 'warning' },
-  WAITING: { label: 'Awaiting payment', variant: 'warning' },
-  CONFIRMING: { label: 'Confirming on-chain', variant: 'info' },
-  PAID: { label: 'Paid', variant: 'success' },
-  PARTIALLY_PAID: { label: 'Partially paid', variant: 'destructive' },
-  EXPIRED: { label: 'Payment expired', variant: 'secondary' },
-  FAILED: { label: 'Payment failed', variant: 'destructive' },
-  REFUNDED: { label: 'Refunded', variant: 'secondary' },
+export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; tone: BadgeTone }> = {
+  UNPAID: { label: 'Unpaid', tone: 'warning' },
+  WAITING: { label: 'Awaiting payment', tone: 'warning' },
+  CONFIRMING: { label: 'Confirming on-chain', tone: 'info' },
+  PAID: { label: 'Paid', tone: 'success' },
+  PARTIALLY_PAID: { label: 'Partially paid', tone: 'danger' },
+  EXPIRED: { label: 'Payment expired', tone: 'neutral' },
+  FAILED: { label: 'Payment failed', tone: 'danger' },
+  REFUNDED: { label: 'Refunded', tone: 'neutral' },
 }
 
 /** Whether the buyer can (re)start the crypto payment for this order. */
@@ -42,6 +42,6 @@ export function canPayOrder(order: Pick<Order, 'status' | 'paymentStatus'>) {
 }
 
 export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
-  const { label, variant } = PAYMENT_STATUS[status] ?? { label: status, variant: 'secondary' }
-  return <Badge variant={variant}>{label}</Badge>
+  const { label, tone } = PAYMENT_STATUS[status] ?? { label: status, tone: 'neutral' as const }
+  return <Badge tone={tone}>{label}</Badge>
 }

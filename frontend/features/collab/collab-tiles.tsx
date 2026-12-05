@@ -122,7 +122,7 @@ export function FactTile({ icon: Icon, value, label, detail }: FactTileProps) {
       type="button"
       aria-expanded={open}
       onClick={() => setOpen((v) => !v)}
-      className="group flex h-full min-h-32 w-full cursor-pointer flex-col justify-between gap-3 text-left transition-transform duration-150 ease-out active:scale-[0.97]"
+      className="group flex h-full min-h-32 w-full cursor-pointer flex-col justify-between gap-3 text-start transition-transform duration-150 ease-out active:scale-[0.97]"
     >
       <span className="flex w-full items-center justify-between">
         <Icon className="size-4 text-brand" />

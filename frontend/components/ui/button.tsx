@@ -1,55 +1,65 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { buttonClasses } from '@/chth-kit/contract.js'
 import { cn } from '@/lib/utils'
 
-// The CHTH kit's button (chth-kit/controls.js, styled by chth-kit/brand.css in the components
-// layer, so a className here still wins). destructive-outline and link are the shop's own
-// variants (app/globals.css); sizes keep the shop's compact heights through the kit's hooks.
-const buttonVariants = cva('chth-btn', {
-  variants: {
-    variant: {
-      default: 'chth-btn--primary',
-      secondary: 'chth-btn--secondary',
-      outline: 'chth-btn--secondary chth-btn--outline',
-      ghost: 'chth-btn--ghost',
-      destructive: 'chth-btn--danger',
-      'destructive-outline': 'chth-btn--danger-outline',
-      link: 'chth-btn--link',
-    },
-    size: {
-      sm: 'chth-btn--sm',
-      default: 'chth-btn--md',
-      lg: 'chth-btn--lg',
-      icon: 'chth-btn--md chth-btn--icon',
-      'icon-sm': 'chth-btn--sm chth-btn--icon',
-    },
-  },
-  defaultVariants: {
-    variant: 'default',
-    size: 'default',
-  },
-})
+/** Kit v2 button: variant solid | soft | outline | ghost, tone, size sm | md | lg. */
+export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost'
+export type ButtonTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning' | 'info'
+export type ButtonSize = 'sm' | 'md' | 'lg'
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant
+  tone?: ButtonTone
+  size?: ButtonSize
+  /** Square button whose accessible name is aria-label. */
+  iconOnly?: boolean
+  block?: boolean
+  loading?: boolean
+  /** Sets aria-invalid. */
+  invalid?: boolean
   asChild?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, type, ...props }, ref) => {
+  (
+    {
+      className,
+      variant = 'solid',
+      tone,
+      size = 'md',
+      iconOnly = false,
+      block = false,
+      loading = false,
+      invalid = false,
+      asChild = false,
+      type,
+      disabled,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const Comp = asChild ? Slot : 'button'
+    const resolvedTone = tone ?? (variant === 'solid' ? 'accent' : 'neutral')
     return (
       <Comp
         ref={ref}
         type={asChild ? undefined : (type ?? 'button')}
-        className={cn(buttonVariants({ variant, size }), className)}
+        disabled={asChild ? undefined : disabled || loading}
+        aria-busy={loading || undefined}
+        aria-invalid={invalid || undefined}
+        className={cn(
+          buttonClasses({ variant, tone: resolvedTone, size, iconOnly, block, loading, invalid }),
+          className
+        )}
         {...props}
-      />
+      >
+        {children}
+      </Comp>
     )
   }
 )
 Button.displayName = 'Button'
 
-export { Button, buttonVariants }
+export { Button }

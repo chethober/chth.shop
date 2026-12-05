@@ -40,7 +40,7 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="chth-dialog__close absolute right-4 top-4">
+      <DialogPrimitive.Close className="chth-dialog__close absolute end-4 top-4">
         <X className="size-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -50,7 +50,7 @@ const DialogContent = React.forwardRef<
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col gap-1 text-left', className)} {...props} />
+  <div className={cn('flex flex-col gap-1 text-start', className)} {...props} />
 )
 DialogHeader.displayName = 'DialogHeader'
 

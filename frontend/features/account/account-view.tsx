@@ -266,8 +266,8 @@ export function AccountView() {
             <p className="text-xs text-muted-foreground">{greeting()},</p>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="truncate text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">{username}</h1>
-              <Badge variant={store ? 'brand' : 'secondary'}>{store ? STORE_KIND_LABELS[store.kind] : 'Member'}</Badge>
-              {user?.role === 'ADMIN' && <Badge variant="secondary">Admin</Badge>}
+              <Badge tone={store ? 'accent' : 'neutral'}>{store ? STORE_KIND_LABELS[store.kind] : 'Member'}</Badge>
+              {user?.role === 'ADMIN' && <Badge tone="neutral">Admin</Badge>}
             </div>
             {store?.storeName && (
               <p className="truncate text-xs text-muted-foreground">

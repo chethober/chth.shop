@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { digits } from '@/chth-kit/contract.js'
 import { cn } from '@/lib/utils'
+import { useLocale } from '@/lib/i18n'
 import { COLOR_PALETTE } from '../constants'
 
 /** Header + scrollable body shared by every tool panel. */
@@ -47,14 +49,16 @@ interface SliderProps {
   disabled?: boolean
 }
 
-/** A labelled range input with its value read out. */
+/** A labelled range input with its value read out in the locale's digits. */
 export function Slider({ label, value, min, max, step, onChange, format, disabled }: SliderProps) {
+  const { locale } = useLocale()
   const percent = ((value - min) / (max - min)) * 100
+  const read = format ? format(value) : value.toFixed(2)
   return (
-    <label className={cn('block space-y-1.5', disabled && 'opacity-50')}>
+    <label className={cn('chth-slider block', disabled && 'opacity-50')}>
       <span className="flex items-center justify-between text-xs">
-        <span className="text-muted-foreground">{label}</span>
-        <span className="font-mono tabular-nums text-foreground">{format ? format(value) : value.toFixed(2)}</span>
+        <span className="chth-field__label text-muted-foreground">{label}</span>
+        <span className="chth-slider__value font-mono">{digitsIn(read, locale)}</span>
       </span>
       <input
         type="range"
@@ -71,35 +75,9 @@ export function Slider({ label, value, min, max, step, onChange, format, disable
   )
 }
 
-interface SegmentedProps<T extends string> {
-  value: T
-  options: { id: T; label: string; icon?: LucideIcon }[]
-  onChange: (value: T) => void
-  className?: string
-  label: string
-}
-
-export function Segmented<T extends string>({ value, options, onChange, className, label }: SegmentedProps<T>) {
-  return (
-    <div role="radiogroup" aria-label={label} className={cn('flex rounded-lg bg-muted p-0.5', className)}>
-      {options.map(({ id, label: optionLabel, icon: Icon }) => (
-        <button
-          key={id}
-          type="button"
-          role="radio"
-          aria-checked={value === id}
-          onClick={() => onChange(id)}
-          className={cn(
-            'flex h-7 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-[color,background-color,box-shadow] duration-150 ease-out',
-            value === id ? 'bg-card text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
-          )}
-        >
-          {Icon && <Icon className="size-3.5" />}
-          {optionLabel}
-        </button>
-      ))}
-    </div>
-  )
+/** Western digits inside a readout become the locale's digits, leaving units in place. */
+function digitsIn(text: string, locale: string) {
+  return text.replace(/-?\d+(?:\.\d+)?/g, (n) => digits(Number(n), locale))
 }
 
 interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -223,7 +201,7 @@ export function Menu({ trigger, children, align = 'end' }: MenuProps) {
         inert={!open}
         className={cn(
           'studio-menu absolute top-full z-50 mt-1.5 w-60 rounded-xl border border-border bg-popover p-1 shadow-lg',
-          align === 'end' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'
+          align === 'end' ? 'end-0 origin-top-right' : 'start-0 origin-top-left'
         )}
       >
         {children(() => setOpen(false))}
@@ -248,7 +226,7 @@ export function MenuItem({
       type="button"
       role="menuitem"
       onClick={onSelect}
-      className="flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 hover:bg-muted"
+      className="flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2.5 py-2 text-start transition-colors duration-150 hover:bg-muted"
     >
       <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <span>

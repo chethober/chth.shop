@@ -22,7 +22,7 @@ export function CopyButton({ value, label = 'Copy', className }: { value: string
   return (
     <Button
       variant="ghost"
-      size="icon-sm"
+      size="sm" iconOnly
       onClick={copy}
       title={copied ? 'Copied!' : label}
       aria-label={label}

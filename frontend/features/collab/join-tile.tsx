@@ -54,7 +54,7 @@ export function JoinTile() {
             <Check className="size-4" />
             Active partner
           </span>
-          <Button asChild size="lg" className="ml-auto sm:ml-0">
+          <Button asChild size="lg" className="ms-auto sm:ms-0">
             <Link href="/account?tab=store">
               Dashboard
               <ExternalLink />

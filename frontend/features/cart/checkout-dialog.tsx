@@ -22,7 +22,7 @@ import type { Cart, Order } from '@/types'
 import { PaymentOptions } from '@/features/checkout/payment-options'
 import { formatPrice } from '@/lib/format'
 import { OrderSummary } from './order-summary'
-import { useT } from '@/lib/i18n'
+import { useLocale, useT } from '@/lib/i18n'
 
 interface CheckoutDialogProps {
   cart: Cart
@@ -33,6 +33,7 @@ interface CheckoutDialogProps {
 
 export function CheckoutDialog({ cart, open, onOpenChange, onOrderPlaced }: CheckoutDialogProps) {
   const t = useT()
+  const { locale } = useLocale()
   const [shippingAddress, setShippingAddress] = useState('')
   const [isPlacing, setIsPlacing] = useState(false)
   const [order, setOrder] = useState<Order | null>(null)
@@ -77,10 +78,10 @@ export function CheckoutDialog({ cart, open, onOpenChange, onOrderPlaced }: Chec
             </div>
             {order.discount > 0 && (
               <p className="text-xs font-medium text-success">
-                Welcome discount: −{formatPrice(order.discount)} · you pay {formatPrice(order.total)}
+                Welcome discount: −{formatPrice(order.discount, locale)} · you pay {formatPrice(order.total, locale)}
               </p>
             )}
-            <PaymentOptions orderId={order.id} className="text-left" />
+            <PaymentOptions orderId={order.id} className="text-start" />
             <div className="flex flex-col justify-center gap-2 sm:flex-row">
               <Button asChild variant="outline">
                 <Link href="/account?tab=orders" onClick={close}>

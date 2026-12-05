@@ -88,7 +88,7 @@ function StatTile({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
       whileHover={{ y: -2 }}
-      className="group cursor-pointer rounded-2xl border border-border bg-card p-4 text-left shadow-xs transition-[border-color,box-shadow] hover:border-foreground/20 hover:shadow-sm"
+      className="group cursor-pointer rounded-2xl border border-border bg-card p-4 text-start shadow-xs transition-[border-color,box-shadow] hover:border-foreground/20 hover:shadow-sm"
     >
       <div className="flex items-center justify-between">
         <span className={cn('flex size-9 items-center justify-center rounded-xl', accent)}>
@@ -212,7 +212,7 @@ export function OverviewPanel({ username, store, products, orders, isLoadingOrde
                       disabled={item.done}
                       onClick={() => onNavigate(item.tab)}
                       className={cn(
-                        'group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors',
+                        'group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors',
                         item.done ? 'cursor-default' : 'cursor-pointer hover:bg-muted/60',
                         item === nextStep && 'bg-muted/40 ring-1 ring-border'
                       )}
@@ -320,7 +320,7 @@ export function OverviewPanel({ username, store, products, orders, isLoadingOrde
                     <button
                       type="button"
                       onClick={() => onNavigate('orders')}
-                      className="-mx-2 flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-3 text-left transition-colors hover:bg-muted/30"
+                      className="-mx-2 flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-3 text-start transition-colors hover:bg-muted/30"
                     >
                       <ProductImage product={firstProduct} alt="" className="size-10 shrink-0 rounded-lg border border-border" />
                       <div className="min-w-0 flex-1">
@@ -333,7 +333,7 @@ export function OverviewPanel({ username, store, products, orders, isLoadingOrde
                         <p className="text-[11px] text-muted-foreground">{formatRelativeTime(order.createdAt)}</p>
                       </div>
                       <OrderStatusBadge status={order.status} />
-                      <span className="w-20 text-right text-sm font-semibold tabular-nums text-foreground">
+                      <span className="w-20 text-end text-sm font-semibold tabular-nums text-foreground">
                         {formatPrice(order.total)}
                       </span>
                     </button>

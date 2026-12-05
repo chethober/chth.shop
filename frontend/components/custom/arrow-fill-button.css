@@ -3,8 +3,8 @@
   align-items: center;
   justify-content: center;
   height: 2.75rem;
-  padding-right: 3.25rem;
-  padding-left: var(--chth-space-22);
+  padding-inline-end: 3.25rem;
+  padding-inline-start: var(--chth-space-22);
   position: relative;
   width: fit-content;
   border-radius: var(--chth-radius-full);
@@ -40,8 +40,8 @@
   border-radius: var(--chth-radius-full);
   display: flex;
   align-items: center;
-  padding-right: 3.25rem;
-  padding-left: var(--chth-space-22);
+  padding-inline-end: 3.25rem;
+  padding-inline-start: var(--chth-space-22);
   z-index: 2;
   background-color: var(--btn-fill-bg);
   color: var(--btn-fill-text);
@@ -64,7 +64,7 @@
   width: 0.75rem;
   height: 0.75rem;
   position: absolute;
-  right: 0.9rem;
+  inset-inline-end: 0.9rem;
   overflow: hidden;
   flex: 0 0 auto;
   color: var(--btn-arrow);
@@ -104,7 +104,7 @@
 }
 
 .obsidian-arrow-fill-btn:focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: var(--chth-focus-width) solid var(--chth-focus);
   outline-offset: 3px;
 }
 

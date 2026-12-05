@@ -31,14 +31,14 @@ export function DraftsPanel({ onSave }: { onSave: () => void }) {
         ) : (
           <ul className="space-y-1.5">
             {drafts.map((draft) => (
-              <li key={draft.id} className="group flex items-center gap-2.5 rounded-lg border border-border p-1.5 pr-1">
+              <li key={draft.id} className="group flex items-center gap-2.5 rounded-lg border border-border p-1.5 pe-1">
                 <button
                   type="button"
                   onClick={() => {
                     load(draft.doc)
                     toast.success(`Opened “${draft.doc.name}”`)
                   }}
-                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left"
+                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-start"
                 >
                   <span className="size-12 shrink-0 overflow-hidden rounded-md bg-muted">
                     {draft.thumbnail && (

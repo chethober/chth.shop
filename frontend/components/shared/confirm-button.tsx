@@ -50,7 +50,7 @@ export function ConfirmButton({
           <Button variant="outline" size={size} onClick={() => setAsking(false)} disabled={busy}>
             {cancelLabel}
           </Button>
-          <Button variant="destructive" size={size} onClick={confirm} disabled={busy}>
+          <Button variant="solid" tone="danger" size={size} onClick={confirm} disabled={busy}>
             {busy && <Spinner />}
             {confirmLabel}
           </Button>

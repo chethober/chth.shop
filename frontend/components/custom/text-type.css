@@ -5,7 +5,7 @@
 }
 
 .text-type__cursor {
-  margin-left: var(--chth-space-2);
+  margin-inline-start: var(--chth-space-2);
   display: inline-block;
   opacity: 1;
   line-height: 1;
